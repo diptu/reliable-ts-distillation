@@ -1,0 +1,22 @@
+ETTh1 DATASET PROFILE
+==================================================
+
+rows: 17420
+columns: 8
+features: ['HUFL', 'HULL', 'MUFL', 'MULL', 'LUFL', 'LULL', 'OT']
+target: OT
+start_date: 2016-07-01 00:00:00
+end_date: 2018-06-26 19:00:00
+duration_days: 725.7916666666666
+sampling_frequency: Hourly
+dtypes: {'date': 'datetime64[us]', 'HUFL': 'float64', 'HULL': 'float64', 'MUFL': 'float64', 'MULL': 'float64', 'LUFL': 'float64', 'LULL': 'float64', 'OT': 'float64'}
+
+FEATURE DESCRIPTIONS
+------------------------------
+HUFL: High UseFul Load
+HULL: High UseLess Load
+MUFL: Middle UseFul Load
+MULL: Middle UseLess Load
+LUFL: Low UseFul Load
+LULL: Low UseLess Load
+OT: Oil Temperature (Target)
