@@ -1,0 +1,8 @@
+{
+    "duplicate_rows": 0,
+    "duplicate_timestamps": 0,
+    "missing_hours": 0,
+    "non_hourly_intervals": 0,
+    "invalid_timestamps": 0,
+    "infinite_values": 0
+}
