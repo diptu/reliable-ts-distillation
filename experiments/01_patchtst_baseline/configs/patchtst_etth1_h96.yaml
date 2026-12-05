@@ -1,0 +1,48 @@
+
+# ============================================================
+# Experiment: 01 - PatchTST Baseline
+# Dataset: ETTh1
+# Forecast Horizon: 96
+# ============================================================
+
+defaults:
+  - patchtst_etth1
+  - _self_
+
+experiment:
+  name: patchtst_etth1_h96
+  description: "PatchTST baseline forecasting on ETTh1 with horizon 96"
+
+dataset:
+  name: ETTh1
+  root_path: data/ETT-small
+  data_path: ETTh1.csv
+  seq_len: 336
+  label_len: 48
+  pred_len: 96
+  target: OT
+  features: M
+
+model:
+  name: PatchTST
+  seq_len: 336
+  pred_len: 96
+
+evaluation:
+  metrics:
+    - MSE
+    - MAE
+
+  evaluate_train: false
+  evaluate_validation: true
+  evaluate_test: true
+
+output:
+  metrics_dir: results/metrics/h96/
+  predictions_dir: results/predictions/h96/
+  plots_dir: results/plots/forecast_comparison/h96/
+  checkpoint_dir: checkpoints/h96/
+
+mlflow:
+  enabled: true
+  experiment_name: "01_patchtst_baseline"

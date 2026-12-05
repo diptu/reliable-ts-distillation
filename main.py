@@ -1,5 +1,6 @@
-def main():
-    print("Hello from reliable-ts-distillation!")
+def main() -> None:
+    """Run the application."""
+    print("Reliable TS Distillation")
 
 
 if __name__ == "__main__":

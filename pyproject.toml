@@ -5,11 +5,152 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.11.9"
 dependencies = [
+    "mlflow>=3.18.0",
     "numpy>=2.4.6",
+    "pandas>=3.1.2",
+    "pyyaml>=6.0.4",
+    "scikit-learn>=1.9.1",
+    "scipy>=1.17.1",
+    "torch>=2.15.0",
 ]
 
 [dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+    "jupyter>=1.1.1",
+    "pandas-stubs>=3.1.2.261202",
+    "types-pyyaml>=6.0.12.20261122",
+]
+
+# Data exploration and visualization
 eda = [
     "matplotlib>=3.11.2",
     "seaborn>=0.13.2",
+]
+
+# Git hooks
+hooks = [
+    "pre-commit>=4.7.0",
+]
+
+# Linting and formatting
+lint = [
+    "ruff>=0.17.6",
+]
+# Testing
+test = [
+    "hypothesis>=6.170.28",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "pytest-mock>=3.17.0",
+]
+# Static type checking
+types = [
+    "mypy>=2.4.1",
+]
+
+
+
+# --------------------------------------------------
+# UV
+# --------------------------------------------------
+
+[tool.uv]
+default-groups = ["dev"]
+
+# --------------------------------------------------
+# RUFF: Linting and Formatting
+# --------------------------------------------------
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+src = ["src", "tests"]
+
+# Exclude notebooks and experimental code
+extend-exclude = [
+    "*.ipynb",
+    "notebooks/",
+]
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "W",
+    "I",
+    "B",
+    "UP",
+    "SIM",
+    "N",
+    "NPY",
+    "PERF",
+    "RUF",
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+
+# --------------------------------------------------
+# MYPY: Static Type Checking
+# --------------------------------------------------
+
+[tool.mypy]
+python_version = "3.11"
+mypy_path = "src"
+packages = ["reliable_ts_distillation"]
+strict = true
+warn_unreachable = true
+show_error_codes = true
+pretty = true
+cache_dir = ".mypy_cache"
+
+
+# --------------------------------------------------
+# PYTEST: Testing
+# --------------------------------------------------
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "-ra",
+    "--strict-markers",
+    "--strict-config",
+    "--cov=reliable_ts_distillation",
+    "--cov-report=term-missing",
+    "--cov-report=xml:coverage.xml",
+    "--cov-fail-under=85",
+]
+markers = [
+    "unit: Unit tests",
+    "integration: Integration tests",
+    "slow: Computationally expensive tests",
+]
+
+# --------------------------------------------------
+# COVERAGE
+# --------------------------------------------------
+
+[tool.coverage.run]
+branch = true
+source = ["reliable_ts_distillation"]
+omit = [
+    "*/__init__.py",
+    "*/tests/*",
+]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+fail_under = 85
+exclude_lines = [
+    "pragma: no cover",
+    "if TYPE_CHECKING:",
+    "raise NotImplementedError",
 ]

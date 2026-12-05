@@ -1,0 +1,83 @@
+
+experiment:
+  name: patchtst_baseline
+  seed: 2026
+
+dataset:
+  name: ETTh1
+  processed_dir: ./data/processed/ETTh1
+  seq_len: 336
+  pred_len: 96
+  target: OT
+  features: M
+
+model:
+  enc_in: 7
+  seq_len: 336
+  pred_len: 96
+
+  patch_len: 16
+  stride: 8
+
+  d_model: 128
+  n_heads: 4
+  e_layers: 3
+  d_ff: 256
+
+  dropout: 0.2
+  fc_dropout: 0.2
+  head_dropout: 0.0
+
+  activation: gelu
+  norm: BatchNorm
+  padding_patch: end
+
+  individual: false
+
+  revin: true
+  affine: true
+  subtract_last: false
+
+training:
+  train_epochs: 20
+  batch_size: 32
+  num_workers: 0
+
+  optimizer: Adam
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+
+  loss: MSE
+  patience: 5
+  early_stopping: true
+
+  lr_scheduler:
+    enabled: true
+    type: cosine
+    min_lr: 0.000001
+
+  gradient_clipping:
+    enabled: true
+    max_norm: 1.0
+
+evaluation:
+  metrics:
+    - MSE
+    - MAE
+  save_predictions: true
+
+reproducibility:
+  deterministic: true
+  seed: 2026
+
+mlflow:
+  enabled: true
+  experiment_name: 01_patchtst_baseline
+  tracking_uri: http://127.0.0.1:5000
+
+output:
+  checkpoint_dir: ./experiments/01_patchtst_baseline/checkpoints
+  metrics_dir: ./experiments/01_patchtst_baseline/results/metrics
+  predictions_dir: ./experiments/01_patchtst_baseline/results/predictions
+  plots_dir: ./experiments/01_patchtst_baseline/results/plots
+  logs_dir: ./experiments/01_patchtst_baseline/results/logs
