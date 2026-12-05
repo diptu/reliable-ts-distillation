@@ -1,0 +1,15 @@
+{
+    "experiment": "01_patchtst_baseline",
+    "dataset": "ETTh1",
+    "model": "PatchTST",
+    "target": "OT",
+    "prediction_horizon": 96,
+    "checkpoint_epoch": 3,
+    "best_validation_mse": 0.0963541756144974,
+    "test_metrics": {
+        "mse": 0.05442916601896286,
+        "mae": 0.1768554151058197,
+        "rmse": 0.23330059155296384,
+        "num_forecasts": 267360
+    }
+}

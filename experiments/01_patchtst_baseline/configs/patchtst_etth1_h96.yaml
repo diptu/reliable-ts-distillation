@@ -15,9 +15,13 @@ experiment:
 
 dataset:
   name: ETTh1
+  root_path: data/ETT-small
+  data_path: ETTh1.csv
   seq_len: 336
   label_len: 48
   pred_len: 96
+  target: OT
+  features: M
 
 model:
   name: PatchTST

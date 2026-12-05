@@ -5,8 +5,10 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.11.9"
 dependencies = [
+    "mlflow>=3.18.0",
     "numpy>=2.4.6",
     "pandas>=3.1.2",
+    "pyyaml>=6.0.4",
     "scikit-learn>=1.9.1",
     "scipy>=1.17.1",
     "torch>=2.15.0",
@@ -16,6 +18,8 @@ dependencies = [
 dev = [
     "ipykernel>=7.4.0",
     "jupyter>=1.1.1",
+    "pandas-stubs>=3.1.2.261202",
+    "types-pyyaml>=6.0.12.20261122",
 ]
 
 # Data exploration and visualization

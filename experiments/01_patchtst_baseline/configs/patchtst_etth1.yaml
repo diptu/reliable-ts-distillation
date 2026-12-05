@@ -1,100 +1,55 @@
 
-# ============================================================
-# Experiment: 01 - PatchTST Forecasting Baseline
-# Project: Reliable Knowledge Transfer for Time-Series Forecasting
-# Dataset: ETTh1
-# Model: PatchTST
-# ============================================================
-
 experiment:
   name: patchtst_baseline
-  description: "Establish PatchTST forecasting performance on ETTh1"
   seed: 2026
-  reproducible: true
-
-# ------------------------------------------------------------
-# Dataset configuration
-# ------------------------------------------------------------
 
 dataset:
   name: ETTh1
-  root_path: ./data/ETT-small/
-  data_path: ETTh1.csv
-
-  features: M
-  target: OT
-  frequency: h
-
-  # Chronological split
-  train_ratio: 0.70
-  validation_ratio: 0.10
-  test_ratio: 0.20
-
-  # Input and forecasting lengths
+  processed_dir: ./data/processed/ETTh1
   seq_len: 336
-  label_len: 48
   pred_len: 96
-
-  # Data preprocessing
-  scale: true
-  inverse_transform: true
-
-  # Missing-value handling
-  missing_value_strategy: none
-
-# ------------------------------------------------------------
-# PatchTST architecture
-# ------------------------------------------------------------
+  target: OT
+  features: M
 
 model:
-  name: PatchTST
-
   enc_in: 7
-  dec_in: 7
-  c_out: 7
-
   seq_len: 336
   pred_len: 96
 
-  e_layers: 3
-  n_heads: 4
+  patch_len: 16
+  stride: 8
+
   d_model: 128
+  n_heads: 4
+  e_layers: 3
   d_ff: 256
 
   dropout: 0.2
   fc_dropout: 0.2
   head_dropout: 0.0
 
-  patch_len: 16
-  stride: 8
-
+  activation: gelu
+  norm: BatchNorm
   padding_patch: end
+
+  individual: false
+
   revin: true
   affine: true
   subtract_last: false
 
-  individual: false
-  decomposition: false
-
-  activation: gelu
-  norm: BatchNorm
-
-# ------------------------------------------------------------
-# Training configuration
-# ------------------------------------------------------------
-
 training:
   train_epochs: 20
   batch_size: 32
+  num_workers: 0
 
   optimizer: Adam
   learning_rate: 0.0001
   weight_decay: 0.0001
 
   loss: MSE
-
   patience: 5
-  use_early_stopping: true
+  early_stopping: true
 
   lr_scheduler:
     enabled: true
@@ -105,61 +60,24 @@ training:
     enabled: true
     max_norm: 1.0
 
-  num_workers: 0
-
-# ------------------------------------------------------------
-# Evaluation configuration
-# ------------------------------------------------------------
-
 evaluation:
   metrics:
     - MSE
     - MAE
-
   save_predictions: true
-  save_actual_values: true
-
-  evaluate_train: false
-  evaluate_validation: true
-  evaluate_test: true
-
-  inverse_transform: true
-
-# ------------------------------------------------------------
-# Reproducibility
-# ------------------------------------------------------------
 
 reproducibility:
   deterministic: true
-  cudnn_benchmark: false
-  random_seed: 2026
-
-# ------------------------------------------------------------
-# MLflow tracking
-# ------------------------------------------------------------
+  seed: 2026
 
 mlflow:
   enabled: true
-  experiment_name: "01_patchtst_baseline"
-
-  log_parameters: true
-  log_metrics: true
-  log_artifacts: true
-  log_model: true
-
-  tracking_uri: "http://127.0.0.1:5000"
-
-# ------------------------------------------------------------
-# Output configuration
-# ------------------------------------------------------------
+  experiment_name: 01_patchtst_baseline
+  tracking_uri: http://127.0.0.1:5000
 
 output:
-  checkpoint_dir: checkpoints/
-  metrics_dir: results/metrics/
-  predictions_dir: results/predictions/
-  plots_dir: results/plots/
-  logs_dir: results/logs/
-
-  save_checkpoint: true
-  save_training_logs: true
-  save_forecast_plots: true
+  checkpoint_dir: ./experiments/01_patchtst_baseline/checkpoints
+  metrics_dir: ./experiments/01_patchtst_baseline/results/metrics
+  predictions_dir: ./experiments/01_patchtst_baseline/results/predictions
+  plots_dir: ./experiments/01_patchtst_baseline/results/plots
+  logs_dir: ./experiments/01_patchtst_baseline/results/logs

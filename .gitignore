@@ -221,3 +221,28 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# Datasets and processed data
+data/
+# Datasets
+data/
+
+# Model checkpoints
+**/checkpoints/
+*.pth
+*.pt
+
+# Generated experiment outputs
+experiments/*/results/predictions/
+experiments/*/results/plots/
+experiments/*/results/logs/
+
+# MLflow
+mlflow.db
+mlartifacts/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/

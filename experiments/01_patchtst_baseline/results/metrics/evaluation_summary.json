@@ -1,0 +1,23 @@
+{
+    "experiment": "patchtst_baseline",
+    "dataset": "ETTh1",
+    "model": "PatchTST",
+    "target": "OT",
+    "seq_len": 336,
+    "prediction_horizon": 96,
+    "evaluation_unit": "standardized OT units",
+    "overall_sliding_window_metrics": {
+        "mse": 0.05442916819840239,
+        "mae": 0.17685540734970287,
+        "rmse": 0.23330059622384677,
+        "num_forecasts": 267360
+    },
+    "unique_timestamp_metrics": {
+        "mse": 0.046453509646250876,
+        "mae": 0.1671912108319203,
+        "rmse": 0.21553076264480409,
+        "num_forecasts": 2880,
+        "num_unique_timestamps": 2880,
+        "mean_overlapping_forecasts": 92.83333333333333
+    }
+}
